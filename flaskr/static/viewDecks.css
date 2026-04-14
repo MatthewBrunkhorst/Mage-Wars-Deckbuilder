@@ -1,0 +1,179 @@
+body {
+    background-color: burlywood;
+}
+
+
+/* CSS For Search */
+
+
+.header {
+    background-color: rgb(189, 189, 189);
+    width:100%;
+    position:fixed;
+    padding-right:0;
+    padding-top:0;
+    right:0px;
+    top:0px;
+    height:14vw;
+    border-style:solid;
+    border-width: 0vw 0vw 0.12vw 0vw;
+    border-color: black;
+}
+
+.titleContainer{
+    width:100%;
+    display:flex;
+    float:left;
+}
+
+.backButtonForm {
+    width: 20%;
+}
+
+.backButton { 
+    margin-left:1.5vw;
+    margin-right:1.5vw;
+    width:16.5vw;
+    height:3vw;
+    font-size:1.5vw;
+    padding:0.1vw;
+    background-color: rgb(230, 230, 230);
+    border-radius:0.5vw; 
+    border: 0vw;
+    margin-top:1.5vw;
+    margin-bottom:1vw;
+}
+
+.title {
+    width: 60%;
+    font-size:3vw;
+    font-weight:bold;
+    text-align: center;
+    margin-bottom: 1vw;
+    margin-top: 1.5vw;
+}
+
+.search {
+    width:98vw;
+    padding:0;
+    padding-left:1vw;
+    padding-right:1vw;
+    font-size:0.95vw;
+}
+
+.searchBarDiv{
+    padding-top:0.2vw;
+    width:98vw;
+    display: flex;
+    justify-content: center; 
+}
+
+.searchBar{
+    padding:0.3vw;
+    margin-left:22vw;
+    background-color: rgb(230, 230, 230);
+    border-radius:0.6vw; 
+    border: 0vw;
+    margin-top:0.2vw;
+    margin-bottom:0.2vw;
+    width:35vw;
+    height:1.6vw;
+    font-size:1.5vw;
+}
+
+.mageSelectContainer{
+    padding-top:0.3vw;
+    width:20vw;
+    float:left;
+    padding-left:2vw;
+}
+
+.mageSelect{
+    width:15vw;
+}
+
+select {
+    padding:0.1vw;
+    font-size:0.95vw;
+    background-color: rgb(230, 230, 230);
+    border-radius:0.5vw;
+}
+
+::picker(select){
+    border-radius:0.5vw;
+    font-size:0.95vw;
+}
+
+.searchButtonsContainer{
+    padding-top:0.8vw;
+    width:100%;
+    display:flex;
+    float:left;
+    justify-content:center;
+}
+.searchButton {
+    margin-left:1.5vw;
+    margin-right:1.5vw;
+    width:16.5vw;
+    height:3vw;
+    font-size:1.5vw;
+    padding:0.1vw;
+    background-color: rgb(230, 230, 230);
+    border-radius:0.5vw; 
+    border: 0vw;
+    margin-top:0.2vw;
+    margin-bottom:0.2vw;
+}
+
+
+/* CSS For List Of Decks */
+
+
+.decksList{
+    width:100%;
+    position:fixed;
+    top:14.12vw;
+    padding-right:0;
+    padding-top:0;
+    right:0px;
+    height:calc(100vh - 14.12vw);
+    overflow-y: auto;
+}
+
+.deck{
+    text-align: center;
+    padding-left:1vw;
+    padding-right:1vw;
+    border-style:solid;
+    border-width: 0vw 0vw 0.1vw 0vw;
+    border-color: black;
+}
+
+.deckTitle{
+    margin-top:0vw;
+    margin-bottom:0vw;
+    font-size:1.9vw;
+}
+
+.deckAuthor{
+    font-size:0.95vw;
+}
+
+.buttonContainer{
+    width:98vw;
+    display: flex;
+    justify-content: center; 
+}
+.deckButton{
+    width:4.5vw;
+    height:1.5vw;
+    margin-left:0.5vw;
+    margin-right:0.5vw;
+    font-size:0.95vw;
+    padding:0.1vw;
+    background-color: rgb(230, 230, 230);
+    border-radius:0.3vw; 
+    border: 0vw;
+    margin-top:0.2vw;
+    margin-bottom:0.3vw;
+}

@@ -1,0 +1,911 @@
+/* CSS for content done in order they show up in HTML */
+
+/* CSS For Main Content */
+
+.mainContent{
+    background-color: rgb(189, 189, 189);
+    width:79vw;
+    position:fixed;
+    top:0px;
+    padding-left: 21vw;
+    padding-right:0;
+    padding-top:0;
+    right:0px;
+    top:0px;
+    height:100vh;
+    overflow-y: scroll;
+}
+
+.title {
+    width: 76vw;
+    padding:1vw;
+    padding-left:1vw;
+    padding-right:1vw;
+    font-size:2vw;
+    font-weight:bold;
+    text-align: center;
+}
+
+.title, .search, .sidebar{
+    font-family: sans-serif;
+}
+
+
+/* CSS For Search */
+
+
+.search {
+    width: 76vw;
+    padding:0;
+    padding-left:1vw;
+    padding-right:1vw;
+    font-size:0.95vw;
+}
+
+.tooltipDown{
+    position: relative;
+    display: inline-block;
+    /* border-bottom: 1px dotted black; */     /* adds dots under tooltip div to help show that it creates a tooltip on hover */
+}
+
+/* Tooltip text */
+.tooltipDown .tooltipTextDown {
+    visibility: hidden;
+    width: 96%;
+    background-color: rgb(75, 75, 75);
+    color: #fff;
+    text-align: center;
+    padding: 2%;
+    border-radius: 0.3vw;
+    position: absolute;
+    z-index: 1;
+    top: 135%;
+    left: 50%;
+    margin-left: -50%;
+    opacity: 0;
+}
+
+/* Tooltip arrow */
+.tooltipDown .tooltipTextDown::after {
+    content: "";
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    margin-left: -5px;
+    border-width: 5px;
+    border-style: solid;
+    border-color: transparent transparent #555 transparent;
+}
+
+/* Show the tooltip text when you mouse over the tooltip container */
+.tooltipDown:hover .tooltipTextDown {
+    visibility: visible;
+    opacity: 1;
+}
+
+.searchBar{
+    padding:0.2vw;
+    font-size:0.95vw;
+    background-color: rgb(230, 230, 230);
+    border-radius:0.5vw; 
+    border: 0vw;
+    margin-top:0.2vw;
+    margin-bottom:0.2vw;
+    width:23vw;
+    height:1.05vw;
+    font-size:0.95vw;
+}
+
+.searchSelectContainer{
+    width:25%;
+    float:left;
+}
+
+.searchSelect{
+    width:10vw;
+}
+
+select {
+    padding:0.1vw;
+    font-size:0.95vw;
+    background-color: rgb(230, 230, 230);
+    border-radius:0.5vw;
+}
+
+::picker(select){
+    border-radius:0.5vw;
+}
+
+.searchButtonContainer{
+    padding-top:1vw;
+    width:100%;
+    display:flex;
+    float:left;
+    justify-content:center;
+}
+.searchButton{
+    width:18.5vw;
+    height:3vw;
+    font-size:1.5vw;
+}
+
+button { /* currently only applies to searchButton, but could be useful if more buttons are added */
+    padding:0.1vw;
+    font-size:0.95vw;
+    background-color: rgb(230, 230, 230);
+    border-radius:0.5vw; 
+    border: 0vw;
+    margin-top:0.2vw;
+    margin-bottom:0.2vw;
+}
+
+
+/* CSS For Card Grid */
+
+
+.cardGrid{
+    width: 76vw;
+    height: 130vh;
+    /* border-style: solid; */
+    float: left;
+    margin: 0;
+    padding: 0;
+    padding-left:1vw;
+    padding-top:1vw;
+}
+
+.cardAttackSpell, .cardCreature, .cardConjuration, .cardEnchantment, .cardEquipment, .cardIncantation{
+    text-align:start;
+    font-family: serif;
+    color:black;
+    width: 24.2vw;
+    height: 35vw;
+    float: left;
+    /* border-style: solid; */
+    /* border-color:black; */
+    border-width: 0.2vw;
+    margin: 0.25vw;
+    overflow: hidden;
+
+}
+
+.cardAttackSpell{
+    background-image:url("images/BackgroundAttack.png");
+    background-size: 100% 100%;
+}
+
+.cardCreature{  
+    background-image:url("images/BackgroundCreature.png");
+    background-size: 100% 100%;
+}
+
+.cardConjuration{
+    background-image:url("images/BackgroundConjuration.png");
+    background-size: 100% 100%;
+}
+
+.cardEnchantment{
+    background-image:url("images/BackgroundEnchantment.png");
+    background-size: 100% 100%;
+}
+
+.cardEquipment{
+    background-image:url("images/BackgroundEquipment.png");
+    background-size: 100% 100%;
+}
+
+.cardIncantation{
+    background-image:url("images/BackgroundIncantation.png");
+    background-size: 100% 100%;
+}
+
+.topBar{
+    display: flex;
+    align-items: center;    
+    justify-content: center;
+    width: 100%;
+    height: 6.5%;
+    /* border-bottom-style: solid; */
+}
+
+.shortName{
+    width: 53%;
+    margin-left: 4%;
+    float: left;
+    color: white;
+    font-size:1.5vw;
+    font-weight: bold;
+}
+
+.mediumName{
+    width: 53%;
+    margin-left: 4%;
+    float: left;
+    color: white;
+    font-size:1.2vw;
+    font-weight: bold;
+}
+
+.longName{
+    width: 53%;
+    margin-left: 4%;
+    float: left;
+    color: white;
+    font-size:0.9vw;
+    font-weight: bold;
+}
+
+.typeSubclass{
+    width: 43%;
+    margin-right: 4%;
+    float: right;
+    text-align: justify;
+    text-align-last: right;
+    color: white;
+    font-size:0.9vw;
+}
+
+.secondBar{
+    width: 23.85vw;
+    height: 9%;
+    position: relative;
+    display: flex;
+    align-items: center;    
+    /* justify-content: center; */
+    padding-left: 0.2vw;
+    padding-right: 0.2vw;
+    /* padding-top: 0.05vw; */
+    /* padding-bottom: 0.05vw;  */
+    /* border-bottom-style: solid; */
+    /* background-color: rgba(0, 0, 0, 0.3); */
+}
+
+.cost{
+    position: relative;
+    text-align: center;
+    color: white;
+    float: left;
+    width: 12%;
+    color:white;
+    font-size:1.4vw;
+    font-weight: bold;
+    margin-left:4.3%;
+}
+
+.action{
+    width:10%;
+    position: relative;
+    text-align: center;
+    color: white;
+    float: left;
+    margin-left: 2%;
+    top: -0.4vw;
+}
+
+.range{
+    position: relative;
+    text-align: center;
+    color: white;
+    float: left;
+    width: 11%;
+    margin-left: 1%;
+    top: -0.4vw;
+}
+
+.rangeImage{
+    width: 100%;
+    position: relative;
+    text-align: center;
+    color: white;
+    float: left;
+}
+
+.rangeText{
+    color:black;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size:0.75vw;
+}
+
+.target{
+    position: relative;
+    width:39%;
+    float: left;
+    margin-left: 2%;
+    color: white;
+    font-size:.9vw;
+    top: -0.4vw;
+}
+
+.levelContainer{
+    position:absolute;
+    top:0;
+    right:5%;
+    width:13%;
+    float: right;
+    text-align: justify;
+    text-align-last: right;
+    font-size:1vw;
+}
+
+.levelImageContainer{
+    position:relative;
+    top:0;
+}
+
+.levelImage{
+    top:0;
+    width:100%;
+}
+
+.levelNumberContainer{
+    position:absolute;
+    width:50%;
+    height:100%;
+    bottom:14%;
+    right:-7%;
+}
+
+.levelNumberImage{
+    position:absolute;
+    bottom:-5%;
+    right:-34%;
+    width:100%
+}
+
+.levelNumber{
+    position:absolute;
+    bottom:0%;
+    right:0%;
+    color:white;
+}
+
+.levelAnd, .levelOr{
+    position:relative;
+    margin-top:-60%;
+    margin-bottom:-20%;
+    padding-right:90%;
+    
+    padding-top:20%;
+    width:10%;
+    height:0.1%;
+    color:rgb(233, 199, 102);
+    font-size:1.5vw;
+    z-index:1;
+}
+
+.levelAnd{
+    margin-left:-10%;
+}
+
+.levelOr{
+    margin-left:-40%;
+}
+
+.middle{
+    width: 100%;
+    height: 31%;
+    /* border-bottom-style: solid; */
+    position: relative;
+}
+
+.armor{
+    position: absolute;
+    bottom:31%;
+    right:1%;
+    text-align: center;
+    color: white;
+    height:22%;
+}
+
+.armorImage{
+    height: 100%;
+    position: relative;
+    text-align: center;
+    color: white;
+    float: right;
+}
+
+.armorText{
+    color:white;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size:1.3vw;
+}
+
+.life{
+    position: absolute;
+    bottom:7%;
+    right:1%;
+    text-align: center;
+    color: white;
+    height:22%;
+}
+
+.lifeImage{
+    height: 100%;
+    position: relative;
+    text-align: center;
+    color: white;
+    float: right;
+}
+
+.lifeText{
+    color:white;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size:1.3vw;
+}
+
+.defense{
+    position: absolute;
+    bottom:55%;
+    right:1%;
+    text-align: center;
+    color: white;
+    height:22%;
+}
+
+.raisedDefense{
+    position: absolute;
+    bottom:79%;
+    right:1%;
+    text-align: center;
+    color: white;
+    height:22%;
+}
+
+.unraisedDefense{
+    position: absolute;
+    bottom:7%;
+    right:1%;
+    text-align: center;
+    color: white;
+    height:22%;
+}
+
+.defenseImage{
+    height: 100%;
+    position: relative;
+    text-align: center;
+    color: white;
+    float: right;
+}
+
+.defenseRollText{
+    color:white;
+    position: absolute;
+    top: 30%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size:1.1vw;
+}
+
+.defenseUsesText{
+    color:white;
+    position: absolute;
+    top: 70%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size:0.8vw;
+}
+
+.defenseAttackType{
+    position: absolute;
+    bottom:75%;
+    right:1%;
+    text-align: center;
+    color: white;
+    height:15%;
+}
+
+.unraisedDefenseAttackType{
+    position: absolute;
+    bottom:25%;
+    right:0.77vh;
+    text-align: center;
+    color: white;
+    height:15%;
+}
+
+.channeling{
+    position: absolute;
+    bottom:55%;
+    right:1%;
+    text-align: center;
+    color: white;
+    height:22%;
+}
+
+.raisedChanneling{
+    position: absolute;
+    bottom:74%;
+    right:1%;
+    text-align: center;
+    color: white;
+    height:22%;
+}
+
+.unraisedChanneling{
+    position: absolute;
+    bottom:7%;
+    right:1%;
+    text-align: center;
+    color: white;
+    height:22%;
+}
+
+.channelingImage{
+    height: 100%;
+    position: relative;
+    text-align: center;
+    color: white;
+    float: right;
+}
+
+.channelingText{
+    color:white;
+    position: absolute;
+    top: 40%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size:1.3vw;
+    text-shadow:
+        -.05vw -.05vw 0 #000,
+        .05vw -.05vw 0 #000,
+        -.05vw .05vw 0 #000,
+        .05vw .05vw 0 #000;
+}
+
+.bottom{
+    width: 100%;
+    height: 55%;
+    /* overflow: hidden; */
+}
+.attack{
+    width: 100%;
+    height: 19%;
+    display: flex;
+    align-items: center;    
+    justify-content: center;
+    position: relative;
+    overflow:visible;
+    /* padding-left: 0.2vw;
+    padding-right: 0.2vw;
+    padding-top: 0.05vw;
+    padding-bottom: 0.05vw; */
+}
+
+.attackBarImage {
+    position:absolute;
+    width:24.2vw;
+    height:4.4vw;
+    bottom:0;
+}
+
+.attackName {
+    position:absolute;
+    width:24.2vw;
+    height:1vw;
+    bottom:2.82vw;
+    text-align:center;
+    color:white;
+    font-size:0.8vw;
+}
+
+.attackTypeImage, .attackDice, .attackCost, .attackType, .attackDamageType, .attackEffect, .attackText, .attackTextCompressed, .attackTextDecompressed {
+    margin-left: 2%;
+    margin-top:1vw;
+    z-index: 1;
+}
+
+.attackAction, .attackTypeImage, .attackCostImageContainer, .attackTypeImageContainer, .attackDice, .attackCost, .attackType, .attackDamageType {
+    width: 9%;
+}
+
+.attackDice{
+    margin-top: 1%;
+}
+
+.attackAction, .attackTypeImage, .attackCostImageContainer, .attackTypeImageContainer, .attackDice, .attackCost, .attackType{
+    position: relative;
+    text-align: center;
+    color: white;
+    float: left;
+}
+
+.attackCost, .attackType{
+    float: left;
+}
+
+.attackCost {
+    margin-right: 2%;
+}
+
+.attackDiceImage, .attackAction{
+    margin-top:1vw;
+}
+
+.attackDiceImage, .attackCostImageContainer, .attackTypeImageContainer{
+    width: 100%;
+}
+
+.attackDiceText{
+    color:white;
+    position: absolute;
+    top: 45%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size:1.4vw;
+    font-weight: bold;
+    margin-top:0.5vw;
+}
+
+.attackCostText, .attackTypeText{
+    color:white;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size:0.7vw;
+}
+
+.attackDamageType{
+    position: relative;
+    float: left;
+    color:white;
+    display: flex;
+    align-items: center;
+    font-size:0.45vw;
+}
+
+.attackEffect{
+    height:2.5vw;
+    width: 29%;
+    float: left;
+    background-color: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;    
+    justify-content: center;
+}
+
+.attackEffectImage{
+    width: 28%;
+    float: left;
+}
+
+.attackEffectText{
+    margin-left: 2%;
+    width: 70%;
+    height:100%;
+    float: left;
+    color:white;
+    display: flex;
+    align-items: center;
+    font-size:0.7vw;
+}
+
+.attackText{
+    height:100%;
+    float: left;
+    color:white;
+    display: flex;
+    align-items: center;
+    font-size:0.6vw;
+}
+
+.attackTextDecompressed{
+    max-width: 65%;
+    height:100%;
+    float: left;
+    color:white;
+    display: flex;
+    align-items: center;
+    font-size:0.9vw;
+}
+
+.attackTextCompressed{
+    height:100%;
+    float: left;
+    color:white;
+    display: flex;
+    align-items: center;
+    font-size:0.45vw;
+}
+
+.text{
+    padding:1%;
+    height:100%;
+    font-size:1.2vw;
+    text-align: center;
+    /* background-color: rgba(255, 255, 255, 0.5); */
+}
+
+.attacklessText{
+    margin-top:7%;
+    padding:1%;
+    height:100%;
+    font-size:1.2vw;
+    text-align: center;
+    /* background-color: rgba(255, 255, 255, 0.5); */
+}
+
+
+/* CSS For Sidebar */
+
+
+.sidebar{
+    width: 20vw;
+    position:fixed;
+    top:0px;
+    left:0px;
+    float: left;
+    border-style:solid;
+    border-width:0vw 0.1vw 0vw 0vw;
+    font-size:0.95vw;
+    margin: 0;
+    padding: 0.5vw;
+    height: 100%;
+    overflow-y: auto;
+    overflow-x: hidden;
+    background-color: burlywood;
+}
+
+.sidebarTitle {
+    width: 18vw;
+    padding-top:1vw;
+    padding-bottom:0.5vw;
+    padding-left:1vw;
+    padding-right:1vw;
+    font-size:1.6vw;
+    font-weight:bold;
+    text-align: center;
+}
+
+.sidebarSubtitle {
+    width: 18vw;
+    padding-top:0vw;
+    padding-bottom:0vw;
+    padding-left:1vw;
+    padding-right:1vw;
+    font-size:1vw;
+    font-weight:bold;
+    text-align: center;
+}
+
+.mageSelectContainer {
+    padding-top:1vw;
+    padding-bottom:1vw;
+}
+
+.decklist{
+    position: relative; 
+    height:auto;
+    z-index: 0;
+}
+
+.tooltipCard {
+    width:20vw;
+    display: inline-block;
+    z-index: 1;
+}
+
+.tooltipCard .tooltipTextCard {
+    visibility: hidden;
+    width: 25.1vw;
+    background-color: white;
+    color: #fff;
+    text-align: center;
+    padding: 0%;
+    border-radius: 0.3vw;
+    height:35.9vw;
+    position: fixed;
+    z-index: 2;
+    opacity: 0;
+    bottom:1vw;
+    left:21.5vw;
+}
+
+.tooltipTextCard {
+    position: fixed;
+}
+
+.tooltipCard:hover .tooltipTextCard {
+    visibility: visible;
+    opacity: 1;
+}
+
+.decklistCardContainer {
+    height:1.1vw;
+}
+
+.decklistCard {
+    width:14vw;
+    float:left;
+}
+
+.decklistCardCost {
+    width:4vw;
+    float:right;
+}
+
+.decklistAttack {
+    background-color:red;
+}
+
+.decklistCreature {
+    background-color:rgb(190, 100, 30);
+}
+
+.decklistConjuration {
+    background-color:rgb(0, 200, 0);
+}
+
+.decklistEnchantment {
+    background-color: yellow;
+}
+
+.decklistEquipment {
+    background-color:rgb(180, 180, 180)
+}
+
+.decklistIncantation {
+    background-color: rgb(200, 0, 200)
+}
+
+.sidebarInput{
+    padding:0.2vw;
+    font-size:0.95vw;
+    background-color: rgb(255, 255, 255);
+    border-radius:0.5vw; 
+    border: 0vw;
+    margin-top:0.2vw;
+    margin-bottom:0.2vw;
+    width:19.5vw;
+    height:1.05vw;
+    font-size:0.95vw;
+}
+
+.viewDecksButton{
+    width:19.9vw;
+    height:1.5vw;
+    font-size:.95vw;
+    background-color: rgb(230, 230, 230);
+    padding:0.1vw;
+    border-radius:0.5vw; 
+    border: 0vw;
+    margin-top:0.5vw;
+    margin-bottom:0.5vw;
+}
+.sidebarButton{
+    width:9.25vw;
+    height:1.5vw;
+    font-size:.95vw;
+    background-color: rgb(230, 230, 230);
+    padding:0.1vw;
+    border-radius:0.5vw; 
+    border: 0vw;
+    margin-top:0.2vw;
+    margin-bottom:0.2vw;
+    margin-left: 0.25vw;
+    margin-right: 0.25vw;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+

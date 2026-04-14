@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html>
+    <!-- Todo:
+     Improve UI (better explanations on how mages/decklist works)
+     Add more search options (trained)
+     Add more images (especially on cards, possibly icons elsewhere)
+     Add more cards
+     Clean up CSS
+      -->
+    <head>
+        <link rel="stylesheet"  href="{{ url_for('static', filename='index.css') }}">
+        <link rel="icon" href="{{ url_for('static', filename='images/MageWarsIcon.png') }}"> <!-- Browser tab image -->
+        <title>Mage Wars Deckbuilder</title> <!-- Browser tab title -->
+        <script defer src='../static/index.js'></script>
+    </head>
+    <body>
+        <div id = "mainContent" class = "mainContent"> <!-- Everything but the deckbuilding sidebar -->
+            <div id = "title" class="title"> <!-- Title -->
+                <div>Mage Wars Card Gallery (WIP)
+                    TODO: ADD IMAGES TO DROPDOWN MENUS IN SEARCH
+                </div>
+            </div>
+            <div id="searchDiv" class="search"> <!-- Search bars, other search options, search button -->
+                <div class = searchBarsDiv> <!-- Search bars -->
+                    <div class = "tooltipDown"> <!-- Container so that everything inside (search bars) shows tooltip when hovered over -->
+                        <input class="searchBar tooltipDown" type="text" id="searchBar1" placeholder="Search for cards..        (Hover for more info)"> <!-- First searchbar -->
+                        and 
+                        <input class="searchBar tooltipDown" type="text" id="searchBar2" placeholder="Search for cards..        (Hover for more info)"> <!-- Second searchbar -->
+                        and
+                        <input class="searchBar tooltipDown" type="text" id="searchBar3" placeholder="Search for cards..        (Hover for more info)"> <!-- Third searchbar -->
+                        <span class="tooltipTextDown"> <!-- Tooltip text for search bars -->
+                            To search for a card, type anything you want to search for (Keywords such as Flying, card names such as Cerberus, card type such as Creature, etc.) into the search bar and click search.
+                            Searching is not case sensitive.
+                            You can search for multiple things at once by separating terms with commas (e.x. Flying, Demon).  This will search for cards that contain at least one of the things searched for.
+                            For more advanced search options, you can use Advanced Search.  Searching with a blank search bar (or reloading the page) will show all of the cards again.
+                            Searching with text in more than one search bar will search for cards that have at least one thing from each search bar.
+                            For example, putting "Flying, Demon" in the first bar and "Legendary, Burn" in the second bar will search for cards that contain either word Flying or the word Demon, and that also contain either the word Legendary or the word Burn.
+                            In other words, the search function treats the content of the search bars as: Find card that contains ((Flying OR demon) AND (legendary OR burn)).
+                        </span>
+                    </div>
+                </div>
+                <div class="searchSelectContainer"> <!-- Container for first dropdown search menu -->
+                    Card Type: <br>
+                    <select class="searchSelect" name="typeSelect" id="typeSelectDiv"> <!-- First dropdown search menu -->
+                        <option value="-1">Any</option>
+                        <option value="1">Attack</option>
+                        <option value="2">Creature</option>
+                        <option value="3">Conjuration</option>
+                        <option value="4">Enchantment</option>
+                        <option value="5">Equipment</option>
+                        <option value="6">Incantation</option>
+                    </select>
+                </div>
+                <div class="searchSelectContainer"> <!-- Container for second dropdown search menu -->
+                    Magic School: <br>
+                    <select class="searchSelect" name="schoolSelect" id="schoolSelectDiv"> <!-- Second dropdown search menu -->
+                        <option value="-1">Any</option>
+                        <option value="1">Air</option>
+                        <option value="2">Arcane</option>
+                        <option value="3">Dark</option>
+                        <option value="4">Earth</option>
+                        <option value="5">Fire</option>
+                        <option value="6">Holy</option>
+                        <option value="7">Mind</option>
+                        <option value="8">Nature</option>
+                        <option value="9">War</option>
+                        <option value="10">Water</option>
+                    </select>
+                </div>
+                <div class="searchSelectContainer"> <!-- Container for third dropdown search menu -->
+                    Action: <br>
+                    <select class="searchSelect" name="actionSelect" id="actionSelectDiv"> <!-- Third dropdown search menu -->
+                        <option value="-1">Any</option>
+                        <option value="2">Full</option>
+                        <option value="1">Quick</option>
+                    </select> 
+                </div>
+                <div class="searchSelectContainer"> <!-- Container for fourth dropdown search menu -->
+                    Equipment Slot: <br>
+                    <select class="searchSelect" name="slotSelect" id="slotSelectDiv"> <!-- Fourth dropdown search menu -->
+                        <option value="-1">Any</option>
+                        <option value="1">Amulet</option>
+                        <option value="2">Belt</option>
+                        <option value="3">Boots</option>
+                        <option value="4">Chest Piece</option>
+                        <option value="5">Cloak</option>
+                        <option value="6">Gloves</option>
+                        <option value="7">Helmet</option>
+                        <option value="8">Ring</option>
+                        <option value="9">Shield</option>
+                        <option value="10">Weapon</option>
+                        <option value="11">Weapon Or Shield</option>
+                        <option value="12">Weapon And Shield</option>
+                        <option value="13">No Slot</option>
+                    </select>
+                </div>
+                <div class="searchButtonContainer" id='searchButtonContainer'> <!-- Container for search button -->
+                    <button class="searchButton" id='searchButton'>Search</button> <!-- Search button -->
+                </div>   
+            </div> <!-- End of search options div -->
+
+
+
+            <div id="cards" class="cardGrid"> <!-- Card grid (filled in by JavaScript) -->
+                <!-- JAVASCRIPT PUTS CONTENT HERE -->
+            </div>
+        </div> <!-- End of main body div -->
+        
+        <div id="sidebar" class="sidebar"> <!-- Deckbuilding sidebar -->
+            <div id="deckBuildingDiv" class="deckBuilding">
+                <div class = "tooltipDown"> <!-- Container to make everything inside (Sidebar title/"(hover for more info)") show tooltip when hovered over -->
+                    <div class="sidebarTitle"> <!-- Sidebar title -->
+                        Deckbuilding Menu
+                    </div>
+                    <div class = "sidebarSubtitle"> <!-- Text to explain tooltip hover -->
+                        (hover for more info)
+                    </div>
+                    <span class="tooltipTextDown"> <!-- Tooltip text for sidebar title -->
+                        This is the menu for creating and editing a deck.  Clicking on any card on the right adds it to the deck if there are not already the maximum possible copies in the deck.
+                        The menus below allow you to select a Mage, which affects the spellpoint cost of each card.  It then displays and updates the spellpoint cost depending on the current mage and deck.
+                        Finally, it shows the current deck.  Clicking any card in the deck from this list removes a copy of that card from the deck.
+                        <br>The way Spell Point Cost is calculated is based on the level of a card (found near the top right corner of each card) and the selected mage's training/opposition to its schools of magic.  
+                        For instance, the default mage is Beastmaster, who is trained in Nature school spells but opposed to Fire school spells.  
+                        Any spells they are trained in cost 1 point per level, spells they are opposed to cost 3 points per level, and other spells cost 2 points per level.  
+                        For example, Arc Lightning is a Level 1 Air spell, so it costs 2 spell points.  Fireball is a level 2 Fire spell, so it costs 6 spell points.  Regrowth Belt is a level 1 Nature spell, so it costs 1 spell point.
+                    </span>
+                </div>
+                <br>
+                <!-- <a class="action" href="{{ url_for('base.viewDecks') }}">View Decks</a> -->
+                <form action="{{ url_for('base.viewDecksStoring') }}" method="post">
+                  <input type="hidden" name = "currentDecklist" id = "viewDecksHiddenDecklist" value="">
+                  <input type="hidden" name = "currentMage" id = "viewDecksHiddenMage" value="">
+                  <input type="hidden" name = "currentTitle" id = "viewDecksHiddenTitle" value="">
+                  <input id = "ViewButton" name="submitButton" class = "viewDecksButton" type="submit" value="View Decks">
+                </form>
+                {% if g.user %}
+                  <form action="{{ url_for('base.indexModular')}}" method="post">
+                    <input type="hidden" name = "currentDecklist" id = "LoggedInHiddenDecklist" value="">
+                    <input type="hidden" name = "currentMage" id = "LoggedInHiddenMage" value="">
+                    <label for="title">Deck Name</label>
+                    <input name="title" id="deckTitleDiv" class = "sidebarInput" value="{{ deckTitle }}">
+                    {% for message in get_flashed_messages() %}
+                      <div class="flash">{{ message }}</div>
+                    {% endfor %}
+                    <input id = "SaveButton" name="submitButton" class = "sidebarButton" type="submit" value="Save">
+                    <input id = "LogOutButton" name="submitButton" class = "sidebarButton" type="submit" value="Log Out">
+                  </form>
+                {% else %}
+                  Login/Register to Save Deck
+                  <br>
+                  <form action="{{ url_for('base.indexModular')}}" method="post">
+                    <input type="hidden" name = "currentDecklist" id = "LoggedOutHiddenDecklist" value="">
+                    <input type="hidden" name = "currentMage" id = "LoggedOutHiddenMage" value="">
+                    <label for="username">Username (Will be public)</label>
+                    <br>
+                    <input name="username" id="username" class = "sidebarInput" required>
+                    <br>
+                    <label for="password">Password</label>
+                    <br>
+                    <input type="password" name="password"bid="password" class = "sidebarInput" required>
+                    {% for message in get_flashed_messages() %}
+                      <div class="flash">{{ message }}</div>
+                    {% endfor %}
+                    <br>
+                    <input type="submit" name="submitButton" class = "sidebarButton" value="Log In">
+                    <input type="submit" name="submitButton" class = "sidebarButton" value="Register">
+                  </form>
+                {% endif %}
+                <div id = "mageSelectDiv" class = "mageSelectContainer" name = "{{ mage }}"> <!-- Mage selection dropdown -->
+                    Current Mage:
+                    <select name="mageSelect" id="mageSelect" value="Beastmaster (Johktari)">
+                        <option value="Beastmaster (Johktari)">Beastmaster (Johktari)</option>
+                        <option value="Beastmaster (Straywood Forest)">Beastmaster (Straywood Forest)</option>
+                        <option value="Druid">Druid</option>
+                        <option value="Forcemaster">Forcemaster</option>
+                        <option value="Necromancer">Necromancer</option>
+                        <option value="Paladin">Paladin</option>
+                        <option value="Priest">Priest</option>
+                        <option value="Priestess">Priestess</option>
+                        <option value="Siren">Siren</option>
+                        <option value="Warlock (Adramelech)">Warlock (Adramelech)</option>
+                        <option value="Warlock (Arraxian Crown)">Warlock (Arraxian Crown)</option>
+                        <option value="Warlord (Anvil Throne)">Warlord (Anvil Throne)</option>
+                        <option value="Warlord (Bloodwave)">Warlord (Bloodwave)</option>
+                        <option value="Wizard (Air Training)">Wizard (Air Training)</option>
+                        <option value="Wizard (Earth Training)">Wizard (Earth Training)</option>
+                        <option value="Wizard (Fire Training)">Wizard (Fire Training)</option>
+                        <option value="Wizard (Water Training)">Wizard (Water Training)</option>
+                    </select>
+                </div>
+                <div id="deckCostDiv" class="deckCost"> <!-- Spell point cost of deck - modified by JavaScript -->
+                    Spell Point Cost of Current Deck: 0 <!-- JAVASCRIPT MODIFIES CONTENT HERE -->
+                </div>
+                <br>
+                <div id="decklistTitleDiv" class="decklistTitle"> <!-- Decklist Label -->
+                    Current Decklist (Click on Cards in Gallery to Add to Deck, Click on Cards in Decklist to Remove):
+                </div>
+                <div id="decklistDiv" name = "{{ decklist }}" class="decklist"> <!-- Decklist (Filled in by JavaScript) -->
+                    <!-- JAVASCRIPT PUTS CONTENT HERE -->
+                </div>
+                <br>
+                <br>
+                <br>
+                <br>
+                <br>
+            </div>
+        </div> <!-- End of sidebar div -->
+        
+        
+    </body>
+</html>
